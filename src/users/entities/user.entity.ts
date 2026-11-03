@@ -1,33 +1,33 @@
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
 
-@Entity({name:'books'})
-
-export class Book{
+@Entity({name:'users'})
+export class User{
     //uuid
     @PrimaryGeneratedColumn('uuid')
     id: string;
 
     @Column({type:'varchar', length:100})
-    title: string;
-
-    @Column({type:'varchar', length:50})
-    author: string;
-
+    nama: string;
+    
     @Column({type:'varchar', length:100})
-    isbn: string;
+    email: string;
 
-    @Column({type:'int', default:0})
-    publishedYear: number;
+    @Column({type:'varchar'})
+    password: string;
 
-    @Column({type:'boolean', default:true})
-    isAvailable: boolean;
+    @Column({type:'varchar', length:65})
+    phone: string;
+
+    @Column({type:'varchar'})
+    alamat: string;
 
     @CreateDateColumn({name:'created_at'})
     createdAt: Date;
-
+    
     @CreateDateColumn({name:'updated_at'})
     updatedAt: Date;
-
-    @CreateDateColumn({name:'deleted_at', default: null})
+    
+    @CreateDateColumn({name:'deleted_at', nullable: true})
     deletedAt: Date;
+
 }

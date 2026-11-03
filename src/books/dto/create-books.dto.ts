@@ -5,10 +5,6 @@ export class CreateBookDto {
     @IsString({ message: "Title harus berupa teks" })
     readonly title: string;
 
-    @IsNotEmpty({ message: "Author Harus Diisi" })
-    @IsString({ message: "Author harus berupa teks" })
-    readonly author: string;
-
     @IsNotEmpty({ message: "ISBN Harus Diisi" })
     @IsString({ message: "ISBN harus berupa teks" })
     readonly isbn: string;

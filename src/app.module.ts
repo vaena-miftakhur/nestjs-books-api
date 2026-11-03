@@ -1,50 +1,56 @@
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { config } from 'dotenv';
+
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
-import { BooksModule } from './books/books.module.js';
-import { AuthModule } from './auth/auth.module.js';
-import { LogMiddlewareMiddleware } from './middleware/log-middleware/log-middleware.middleware.js';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import Joi, { required } from 'joi';
-import { TypeOrmModule } from '@nestjs/typeorm';
+
+import { Customers } from './customers/entities/customers-entity.js';
+import { Customer_addresses } from './customer_addresses/entities/customer-addresses-entity.js';
+import { Categories } from './categories/entities/categories-entity.js';
+import { Publishers } from './publishers/entities/publishers-entity.js';
+import { Books } from './books/entities/books-entity.js';
+import { Authors } from './authors/entities/authors-entity.js';
+import { Book_authors } from './book_authors/entities/book-authors-entitiy.js';
+import { Orders } from './orders/entities/orders-entity.js';
+import { Order_items } from './order_items/entities/order_items-entity.js';
+import { Payments } from './payments/entities/payments-entity.js';
+import { Shipments } from './shipments/entities/shipments-entity.js';
+
+import { AuthorsModule } from './authors/authors.module.js';
+// import module lain milikmu tetap dipertahankan di sini
+
+// membaca file .env
+config();
 
 @Module({
-  imports: [BooksModule, AuthModule, ConfigModule.forRoot({
-    isGlobal:true,
-    validationSchema: Joi.object({
-      PORT:Joi.number().default(3000),
-      NODE_ENV:Joi.string().valid('development','staging','production').default('development'),
-      DB_HOST: Joi.string().required(),
-      DB_PORT: Joi.number().default(5432),
-      DB_USERNAME: Joi.string().required(),
-      DB_PASSWORD: Joi.string().required(),
-      DB_DATABASE:Joi.string().required()
-    })
-  }),
-
-  TypeOrmModule.forRootAsync({
-    inject: [ConfigService],
-    useFactory: (configService: ConfigService) => ({
+  imports: [
+    TypeOrmModule.forRoot({
       type: 'postgres',
-      host: configService.get<string>('DB_HOST'),
-      port: configService.get<number>('DB_PORT'),
-      username: configService.get<string>('DB_USERNAME'),
-      password: configService.get<string>('DB_PASSWORD'),
-      database: configService.get<string>('DB_DATABASE'),
-
-      //otomatis sync .entity ke tabel 
-      autoLoadEntities: true,
-
-      //otomatis reload ketika ada perubahan entity
-      synchronize: configService.get<string>('NODE_ENV') === 'development'
-    })
-  })
-],
+      host: process.env.DB_HOST || 'localhost',
+      port: parseInt(process.env.DB_PORT || '5432', 10),
+      username: process.env.DB_USERNAME,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_DATABASE,
+      entities: [
+        Customers,
+        Customer_addresses,
+        Categories,
+        Publishers,
+        Books,
+        Authors,
+        Book_authors,
+        Orders,
+        Order_items,
+        Payments,
+        Shipments,
+      ],
+      synchronize: false,
+    }),
+    AuthorsModule,
+    // module lain milikmu tetap dipertahankan di sini
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer){
-    consumer.apply(LogMiddlewareMiddleware).forRoutes('*');
-  }
-}
+export class AppModule {}
