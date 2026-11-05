@@ -18,6 +18,9 @@ import { Payments } from './payments/entities/payments-entity.js';
 import { Shipments } from './shipments/entities/shipments-entity.js';
 
 import { AuthorsModule } from './authors/authors.module.js';
+import { CategoriesModule } from './categories/categories.module.js';
+import { BooksModule } from './books/books.module.js';
+import { CustomersModule } from './customers/customers.module.js';
 // import module lain milikmu tetap dipertahankan di sini
 
 // membaca file .env
@@ -45,9 +48,14 @@ config();
         Payments,
         Shipments,
       ],
-      synchronize: false,
+      synchronize: true,
     }),
     AuthorsModule,
+
+    CategoriesModule,
+    BooksModule,
+    CustomersModule,
+  
     // module lain milikmu tetap dipertahankan di sini
   ],
   controllers: [AppController],
