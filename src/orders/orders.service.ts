@@ -43,7 +43,7 @@ export class OrdersService {
 
                     //periksa apakah stok buku cukup
                     if(book.stock < item.quantity){
-                        throw new Error(`Not enough stock for book with id ${item.bookId}`);
+                        throw new Error(`Not enough stock for book with id ${item.book_id}`);
                     }
 
                     //jika stok cukup, maka kurangi stok buku
@@ -62,6 +62,8 @@ export class OrdersService {
                     //simpan order detail
                     const saveOrderDetail = await manager.save(orderDetail);
                 }
+
+                return saveOrder;
              }
 
         );

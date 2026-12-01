@@ -16,11 +16,11 @@ export class Books {
     @PrimaryGeneratedColumn('uuid')
     id: string;
 
-    @Column({ type: 'uuid' })
-    category_id: string;
+    @Column({ type: 'uuid', nullable: true })
+    category_id: string | null;
 
-    @Column({ type: 'uuid' })
-    publisher_id: string;
+    @Column({ type: 'uuid', nullable: true })
+    publisher_id: string | null;
 
     @Column({ type: 'varchar', length: 100 })
     title: string;

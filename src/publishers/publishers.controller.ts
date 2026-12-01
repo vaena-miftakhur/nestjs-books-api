@@ -1,4 +1,18 @@
-import { Controller } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import { PublishersService } from './publishers.service.js';
+import { CreatePublishersDto } from './dto/create-publishers.dto.js';
 
 @Controller('publishers')
-export class PublishersController {}
+export class PublishersController {
+    constructor(private readonly publishersService: PublishersService) {}
+
+    @Post()
+    create(@Body() dto: CreatePublishersDto) {
+        return this.publishersService.create(dto);
+    }
+
+    @Get()
+    findAll() {
+        return this.publishersService.findAll();
+    }
+}
