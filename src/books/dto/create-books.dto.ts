@@ -12,4 +12,9 @@ export class CreateBookDto {
     @IsNotEmpty({ message: "Published Year Harus Diisi" })
     @IsInt({ message: "Published Year harus berupa angka bulat" })
     readonly publishedYear: number;
+
+    //stock
+    @IsNotEmpty({ message: "Stock Harus Diisi" })
+    @IsInt({ message: "Stock harus berupa angka bulat" })
+    readonly stock: number;
 }

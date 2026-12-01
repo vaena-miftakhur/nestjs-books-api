@@ -34,6 +34,10 @@ export class Books {
     @Column({ type: 'boolean', default: true })
     isAvailable: boolean;
 
+    //stock
+    @Column({ type: 'int', default: 0 })
+    stock: number;
+
     @ManyToOne(() => Categories)
     @JoinColumn({ name: 'category_id' })
     category: Categories;

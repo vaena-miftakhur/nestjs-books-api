@@ -1,4 +1,6 @@
-import { IsNotEmpty, IsNumber, IsString, IsUUID, MaxLength, Min } from "class-validator";
+import { Type } from "class-transformer";
+import { ArrayMinSize, IsArray, IsNotEmpty, IsNumber, IsString, IsUUID, MaxLength, Min, ValidateNested } from "class-validator";
+import { CreateOrderItemsDto } from "../../order_items/dto/create-order_items.dto.js";
 
 export class CreateOrdersDto {
     @IsNotEmpty({ message: "Customer ID harus diisi" })
@@ -19,4 +21,25 @@ export class CreateOrdersDto {
     @IsNumber({ maxDecimalPlaces: 2 }, { message: "Total harus berupa angka (maks 2 desimal)" })
     @Min(0, { message: "Total tidak boleh negatif" })
     readonly total_amount: number;
+
+    @IsNotEmpty() @IsString() @MaxLength(100)
+    readonly shippingRecipientName: string;
+
+    @IsNotEmpty() @IsString() @MaxLength(20)
+    readonly shippingPhone: string;
+
+    @IsNotEmpty() @IsString()
+    readonly shippingAddress: string;
+
+    @IsNotEmpty() @IsString() @MaxLength(100)
+    readonly shippingCity: string;
+
+    @IsNotEmpty() @IsString() @MaxLength(10)
+    readonly shippingPostalCode: string;
+
+    @IsArray({ message: "Items harus berupa array" })
+    @ArrayMinSize(1, { message: "Minimal 1 produk" })
+    @ValidateNested({ each: true })
+    @Type(() => CreateOrderItemsDto)
+    readonly items: CreateOrderItemsDto[];
 }
