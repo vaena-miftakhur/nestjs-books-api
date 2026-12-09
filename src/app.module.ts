@@ -16,6 +16,10 @@ import { Orders } from './orders/entities/orders-entity.js';
 import { Order_items } from './order_items/entities/order_items-entity.js';
 import { Payments } from './payments/entities/payments-entity.js';
 import { Shipments } from './shipments/entities/shipments-entity.js';
+import { Role } from './roles/entities/role-entity.js';
+import { UserRole } from './roles/entities/user-role.entity.js';
+import { Permission } from './permissions/entities/permission.entity.js';
+import { RolePermission } from './permissions/entities/role-permission.entity.js';
 
 import { AuthorsModule } from './authors/authors.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
@@ -28,6 +32,8 @@ import { OrdersModule } from './orders/orders.module.js';
 import { BookAuthorsModule } from './book_authors/book_authors.module.js';
 import { PublishersModule } from './publishers/publishers.module.js';
 import { CustomerAddressesModule } from './customer_addresses/customer_addresses.module.js';
+import { RolesModule } from './roles/roles.module.js';
+import { PermissionsModule } from './permissions/permissions.module.js';
 // import module lain milikmu tetap dipertahankan di sini
 
 // membaca file .env
@@ -54,8 +60,12 @@ config();
         Order_items,
         Payments,
         Shipments,
+        Role,
+        UserRole,
+        Permission,
+        RolePermission,
       ],
-      synchronize: true,
+      synchronize: false,
     }),
     AuthorsModule,
     CategoriesModule,
@@ -68,6 +78,8 @@ config();
     OrderItemsModule,
     PaymentsModule,
     ShipmentsModule,
+    RolesModule,
+    PermissionsModule,
     // module lain milikmu tetap dipertahankan di sini
   ],
   controllers: [AppController],
